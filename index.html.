@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بيتزا ميكرز | Pizza Makers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-page: #f5f2e6;
+      --bg-card: #e6e0c2;
+      --bg-card-hover: #ece6ca;
+      --dark: #2d3538;
+      --dark-deep: #1f2426;
+      --bronze: #9e7e3b;
+      --text-main: #22282a;
+      --text-muted: #586164;
+      --border: rgba(45, 53, 56, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    .app-shell {
+      max-width: 640px;
+      margin: auto;
+      padding: 0.85rem 0.9rem 3rem;
+    }
+
+    /* Header */
+    .top-header {
+      background: var(--dark-deep);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 1.35rem 1.25rem;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .top-header h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      line-height: 1.25;
+      color: #ffffff;
+    }
+
+    .top-header .sub-en {
+      color: #d7d0be;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-top: 0.15rem;
+    }
+
+    .top-header .meta-info {
+      color: #e6e0c2;
+      font-size: 0.86rem;
+      margin-top: 0.65rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .map-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      color: #f3ecd0;
+      text-decoration: none;
+      font-weight: 700;
+      transition: opacity 0.15s;
+    }
+
+    .map-link:hover {
+      opacity: 0.82;
+      text-decoration: underline;
+    }
+
+    .phone-line {
+      color: #e6e0c2;
+      font-weight: 600;
+    }
+
+    /* Categories Grid */
+    .featured-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .split-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.8rem;
+    }
+
+    .hero-card,
+    .half-card,
+    .no-img-card {
+      position: relative;
+      border: none;
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      text-align: right;
+      font-family: inherit;
+      background: var(--bg-card);
+      display: block;
+      width: 100%;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .hero-card:hover,
+    .half-card:hover,
+    .no-img-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+    }
+
+    .hero-card {
+      height: 215px;
+    }
+
+    .banner-card {
+      height: 175px;
+    }
+
+    .half-card {
+      height: 175px;
+    }
+
+    .no-img-card {
+      height: 90px;
+      background: linear-gradient(135deg, var(--dark-deep) 0%, #2e3538 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1rem;
+    }
+
+    .hero-card img,
+    .half-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Overlay gradients & labels */
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to left, rgba(20, 24, 26, 0.74) 0%, rgba(20, 24, 26, 0.28) 55%, rgba(20, 24, 26, 0.06) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: flex-start;
+      padding: 1.05rem 1.2rem;
+    }
+
+    .half-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(20, 24, 26, 0.62) 0%, rgba(20, 24, 26, 0.24) 60%, rgba(20, 24, 26, 0.1) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: flex-start;
+      padding: 0.9rem 0.95rem;
+    }
+
+    .card-title-light {
+      color: #ffffff;
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.25;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.5);
+    }
+
+    .half-card .card-title-light {
+      font-size: 1.05rem;
+    }
+
+    .card-count-light {
+      color: #f4efe0;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-top: 0.2rem;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
+    }
+
+    .arrow-badge {
+      position: absolute;
+      bottom: 0.75rem;
+      left: 0.75rem;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--dark-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 800;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Special style for center banner with no image */
+    .no-img-content {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .no-img-content .card-title-light {
+      font-size: 1.35rem;
+      color: #e6e0c2;
+    }
+
+    .no-img-content .card-count-light {
+      color: #ffffff;
+      margin-top: 0.15rem;
+    }
+
+    .no-img-card .arrow-badge {
+      left: 1.25rem;
+      bottom: auto;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    /* Items View */
+    .items-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: var(--dark-deep);
+      color: #ffffff;
+      padding: 0.75rem 1rem;
+      border-radius: 12px;
+      margin-bottom: 0.95rem;
+      position: sticky;
+      top: 0.6rem;
+      z-index: 20;
+      border-bottom: 2px solid var(--bronze);
+    }
+
+    .back-btn {
+      background: var(--bg-card);
+      color: var(--dark-deep);
+      border: none;
+      border-radius: 8px;
+      padding: 0.35rem 0.8rem;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .active-cat-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      text-align: left;
+    }
+
+    .items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .item-row {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.8rem 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .item-info {
+      flex: 1;
+    }
+
+    .item-name-ar {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--dark-deep);
+      line-height: 1.3;
+    }
+
+    .item-name-en {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 0.12rem;
+      line-height: 1.3;
+    }
+
+    .item-desc {
+      font-size: 0.84rem;
+      color: var(--text-main);
+      margin-top: 0.25rem;
+      line-height: 1.4;
+    }
+
+    .item-price {
+      display: inline-block;
+      margin-top: 0.45rem;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--dark-deep);
+      background: rgba(158, 126, 59, 0.2);
+      padding: 0.22rem 0.65rem;
+      border-radius: 7px;
+    }
+
+    .footer-note {
+      margin-top: 1.35rem;
+      text-align: center;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .footer-note a {
+      color: var(--dark-deep);
+      text-decoration: underline;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-shell">
+    <header class="top-header">
+      <h1>بيتزا ميكرز</h1>
+      <div class="sub-en">Pizza Makers</div>
+      <div class="meta-info">
+        <div class="phone-line">📞 للطلب والاستفسار: 0785799922</div>
+        <a href="https://www.google.com/maps/search/?api=1&query=32.045611,35.910028" target="_blank" rel="noopener noreferrer" class="map-link">
+          📍 شفا بدران - مقابل أسواق حبوب سابقاً - شارع نهار - أبو سويلم
+        </a>
+      </div>
+    </header>
+
+    <!-- الصفحة الرئيسية للتصنيفات -->
+    <main id="categoriesView">
+      <div class="featured-grid">
+        <!-- 1. بيتزا -->
+        <button type="button" class="hero-card" id="open-pizza">
+          <img src="https://i.ibb.co/RkPs2G5N/IMG-3527.jpg" alt="بيتزا | Pizza" />
+          <div class="hero-overlay">
+            <div class="card-title-light">بيتزا | Pizza</div>
+            <div class="card-count-light">10 أصناف</div>
+          </div>
+          <span class="arrow-badge">‹</span>
+        </button>
+
+        <!-- 2. كالزوني + مناقيش -->
+        <div class="split-row">
+          <button type="button" class="half-card" id="open-calzone">
+            <img src="https://i.ibb.co/5XNyMKwB/IMG-3528.jpg" alt="ساندويش كالزوني" />
+            <div class="half-overlay">
+              <div class="card-title-light">ساندويش كالزوني</div>
+              <div class="card-count-light">6 أصناف</div>
+            </div>
+            <span class="arrow-badge">‹</span>
+          </button>
+
+          <button type="button" class="half-card" id="open-manaqish">
+            <img src="https://i.ibb.co/zH0h1c34/IMG-3530.jpg" alt="مناقيش | Manaqish" />
+            <div class="half-overlay">
+              <div class="card-title-light">مناقيش | Manaqish</div>
+              <div class="card-count-light">19 صنفاً</div>
+            </div>
+            <span class="arrow-badge">‹</span>
+          </button>
+        </div>
+
+        <!-- 3. معجنات -->
+        <button type="button" class="hero-card banner-card" id="open-pastries">
+          <img src="https://i.ibb.co/TMsk03Z8/IMG-3529.jpg" alt="معجنات | Pastries" />
+          <div class="hero-overlay">
+            <div class="card-title-light">معجنات | Pastries</div>
+            <div class="card-count-light">15 صنفاً</div>
+          </div>
+          <span class="arrow-badge">‹</span>
+        </button>
+
+        <!-- 4. مشروبات + حلويات -->
+        <div class="split-row">
+          <button type="button" class="half-card" id="open-drinks">
+            <img src="https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&w=600&q=80" alt="مشروبات | Drinks" />
+            <div class="half-overlay">
+              <div class="card-title-light">مشروبات | Drinks</div>
+              <div class="card-count-light">5 أصناف</div>
+            </div>
+            <span class="arrow-badge">‹</span>
+          </button>
+
+          <button type="button" class="half-card" id="open-desserts">
+            <img src="https://i.ibb.co/Kps9h1Kw/IMG-3533.jpg" alt="حلويات | Desserts" />
+            <div class="half-overlay">
+              <div class="card-title-light">حلويات | Desserts</div>
+              <div class="card-count-light">8 أصناف</div>
+            </div>
+            <span class="arrow-badge">‹</span>
+          </button>
+        </div>
+
+        <!-- 5. العروض الخاصة -->
+        <button type="button" class="no-img-card" id="open-offers">
+          <div class="no-img-content">
+            <div class="card-title-light">العروض الخاصة | Special Offers</div>
+            <div class="card-count-light">6 عروض مميزة</div>
+          </div>
+          <span class="arrow-badge">‹</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- أصناف التصنيف المختار -->
+    <section id="itemsView" class="hidden">
+      <div class="items-topbar">
+        <button class="back-btn" id="backToCats">→ التصنيفات</button>
+        <div class="active-cat-title" id="activeCatTitle"></div>
+      </div>
+      <div class="items-list" id="itemsList"></div>
+      <div class="footer-note">
+        للطلب والاستفسار: 0785799922<br>
+        <a href="https://www.google.com/maps/search/?api=1&query=32.045611,35.910028" target="_blank" rel="noopener noreferrer">📍 شفا بدران - مقابل أسواق حبوب سابقاً - شارع نهار - أبو سويلم</a>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const categories = [
+      {
+        id: 'pizza',
+        title: 'بيتزا | Pizza',
+        items: [
+          { ar: 'بيتزا كرات اللحم', en: 'Meatballs Pizza', price: 'صغير: 2.00 | وسط: 2.75 | كبير: 3.50 د.أ' },
+          { ar: 'بيتزا كرات الدجاج', en: 'Chicken Balls Pizza', price: 'صغير: 2.00 | وسط: 2.75 | كبير: 3.50 د.أ' },
+          { ar: 'بيتزا بيبروني', en: 'Pepperoni Pizza', price: 'صغير: 2.00 | وسط: 2.75 | كبير: 3.50 د.أ' },
+          { ar: 'بيتزا تيركي', en: 'Turkey Pizza', price: 'صغير: 2.00 | وسط: 2.75 | كبير: 3.50 د.أ' },
+          { ar: 'بيتزا خضار', en: 'Veggie Pizza', price: 'صغير: 2.00 | وسط: 2.75 | كبير: 3.50 د.أ' },
+          { ar: 'بيتزا مارغريتا', en: 'Margherita Pizza', price: 'صغير: 2.00 | وسط: 2.75 | كبير: 3.50 د.أ' },
+          { ar: 'بيتزا شاورما', en: 'Shawarma Pizza', price: 'صغير: 2.00 | وسط: 2.75 | كبير: 3.50 د.أ' },
+          { ar: 'بيتزا الزنجر', en: 'Zinger Pizza', price: 'صغير: 2.00 | وسط: 2.75 | كبير: 3.50 د.أ' },
+          { ar: 'بيتزا سوبريم', en: 'Supreme Pizza', price: 'صغير: 2.50 | وسط: 2.75 | كبير: 4.25 د.أ' },
+          { ar: 'بيتزا ألفريدو', en: 'Alfredo Pizza', price: 'صغير: 2.50 | وسط: 2.75 | كبير: 4.25 د.أ' }
+        ]
+      },
+      {
+        id: 'calzone',
+        title: 'ساندويش كالزوني',
+        items: [
+          { ar: 'خضار', en: 'Veggie', price: '2.25 د.أ' },
+          { ar: 'بطاطا مكسيكي', en: 'Mexican Potato', price: '2.25 د.أ' },
+          { ar: 'زنجر', en: 'Zinger', price: '2.25 د.أ' },
+          { ar: 'نقانق', en: 'Sausage', price: '2.25 د.أ' },
+          { ar: 'فاهيتا', en: 'Fajita', price: '2.25 د.أ' },
+          { ar: 'وجبة', en: 'Meal', price: '3.25 د.أ' }
+        ]
+      },
+      {
+        id: 'manaqish',
+        title: 'مناقيش | Manaqish',
+        items: [
+          { ar: 'جبنة مع زعتر', en: 'Cheese & Thyme', price: '1.25 د.أ' },
+          { ar: 'مكس أجبان', en: 'Mixed Cheese', price: '1.25 د.أ' },
+          { ar: 'تيركي مع جبنة', en: 'Turkey & Cheese', price: '1.25 د.أ' },
+          { ar: 'سلامي مع جبنة', en: 'Salami & Cheese', price: '1.25 د.أ' },
+          { ar: 'نقانق مع جبنة', en: 'Sausage & Cheese', price: '1.25 د.أ' },
+          { ar: 'بيض مع سلامي', en: 'Eggs & Salami', price: '1.25 د.أ' },
+          { ar: 'محمرة مع جبنة', en: 'Muhammara & Cheese', price: '1.25 د.أ' },
+          { ar: 'بطاطا مع جبنة', en: 'Potato & Cheese', price: '1.25 د.أ' },
+          { ar: 'لحمة', en: 'Meat', price: '1.25 د.أ' },
+          { ar: 'جبنة حلوم', en: 'Halloum Cheese', price: '1.25 د.أ' },
+          { ar: 'فعفوط', en: 'Faafout', price: '1.25 د.أ' },
+          { ar: 'جبنة بيضاء', en: 'White Cheese', price: '1.00 د.أ' },
+          { ar: 'بيض مع جبنة', en: 'Eggs & Cheese', price: '1.00 د.أ' },
+          { ar: 'بيض مع نقانق', en: 'Eggs & Sausage', price: '1.00 د.أ' },
+          { ar: 'زعتر', en: 'Thyme', price: '0.65 د.أ' },
+          { ar: 'بيض', en: 'Eggs', price: '0.65 د.أ' },
+          { ar: 'محمرة سادة', en: 'Plain Muhammara', price: '0.75 د.أ' },
+          { ar: 'جبنة وزيتون', en: 'Cheese & Olives', price: '1.50 د.أ' },
+          { ar: 'لحمة مع جبنة', en: 'Meat & Cheese', price: '1.75 د.أ' }
+        ]
+      },
+      {
+        id: 'pastries',
+        title: 'معجنات | Pastries',
+        items: [
+          { ar: 'سنيورة وجبنة صفراء', en: 'Mortadella & Yellow Cheese', price: '0.30 د.أ' },
+          { ar: 'جبنة قشقوان', en: 'Kashkaval Cheese', price: '0.30 د.أ' },
+          { ar: 'جبنة مثلثات', en: 'Triangle Cheese', price: '0.30 د.أ' },
+          { ar: 'بيتزا', en: 'Mini Pizza', price: '0.30 د.أ' },
+          { ar: 'كبة مقلية', en: 'Fried Kibbeh', price: '0.35 د.أ' },
+          { ar: 'كبة مشوية', en: 'Grilled Kibbeh', price: '0.80 د.أ' },
+          { ar: 'عرايس', en: 'Arayes', price: '0.60 د.أ' },
+          { ar: 'جبنة بيضاء', en: 'White Cheese', price: '0.30 د.أ' },
+          { ar: 'لحمة', en: 'Meat', price: '0.30 د.أ' },
+          { ar: 'سبانخ', en: 'Spinach', price: '0.30 د.أ' },
+          { ar: 'بطاطا', en: 'Potato', price: '0.30 د.أ' },
+          { ar: 'جبنة وزعتر', en: 'Cheese & Thyme', price: '0.30 د.أ' },
+          { ar: 'نقانق', en: 'Sausage', price: '0.30 د.أ' },
+          { ar: 'جبنة صفراء', en: 'Yellow Cheese', price: '0.30 د.أ' },
+          { ar: 'سنيورة وجبنة قشقوان', en: 'Mortadella & Kashkaval', price: '0.30 د.أ' }
+        ]
+      },
+      {
+        id: 'drinks',
+        title: 'مشروبات | Drinks',
+        items: [
+          { ar: 'عصير برتقال طبيعي', en: 'Fresh Orange Juice', price: 'كاسة: 0.75 | لتر: 1.50 د.أ' },
+          { ar: 'عصير رمان طبيعي', en: 'Fresh Pomegranate Juice', price: 'كاسة: 1.00 | لتر: 2.00 د.أ' },
+          { ar: 'عصير المراعي (250 مل)', en: 'Almarai Juice (250 ml)', price: '0.45 د.أ' },
+          { ar: 'شينينا', en: 'Shineena', price: 'صغير: 0.40 | كبير: 1.10 د.أ' },
+          { ar: 'مياه صحية', en: 'Mineral Water', price: 'صغير: 0.25 | كبير: 0.50 د.أ' }
+        ]
+      },
+      {
+        id: 'desserts',
+        title: 'حلويات | Desserts',
+        items: [
+          { ar: 'أبل باي', en: 'Apple Pie', price: '1.00 د.أ' },
+          { ar: 'تشيز كيك', en: 'Cheesecake', price: '1.00 د.أ' },
+          { ar: 'تارت فروت', en: 'Fruit Tart', price: '1.00 د.أ' },
+          { ar: 'أم علي', en: 'Om Ali', price: '1.00 د.أ' },
+          { ar: 'مهلبية', en: 'Muhallabia', price: '0.50 د.أ' },
+          { ar: 'جلي مع فواكه', en: 'Jelly with Fruits', price: '0.50 د.أ' },
+          { ar: 'دونات', en: 'Donuts', price: '0.60 د.أ' },
+          { ar: 'سينابون', en: 'Cinnabon', price: '0.60 د.أ' }
+        ]
+      },
+      {
+        id: 'offers',
+        title: 'العروض الخاصة | Special Offers',
+        items: [
+          { ar: 'عرض 3 بيتزا من اختيارك', en: '3 Pizzas of Your Choice', price: 'صغير: 5.00 | وسط: 7.00 | كبير: 9.00 د.أ' },
+          { ar: 'عرض الكبة', en: 'Kibbeh Offer', desc: '5 كبة مقلي + 5 كبة مشوي + 1 تبولة', price: '6.00 د.أ' },
+          { ar: 'عرض العرايس', en: 'Arayes Offer', desc: '10 حبة + 1 FREE + مخلل، أبواز', price: '5.00 د.أ' },
+          { ar: 'عرض المناقيش', en: 'Manaqish Offer', desc: '5 مناقيش من اختيارك + 1 FREE' },
+          { ar: 'عرض الصفيحة', en: 'Safiha Offer', desc: '1 كيلو صفيحة شامية (50 حبة) + 4 شنينا 250 مل', price: '14.00 د.أ' },
+          { ar: 'عرض الميني', en: 'Mini Offer', desc: 'سوارية - 25 حبة مشكلة', price: '4.00 د.أ' }
+        ]
+      }
+    ];
+
+    const categoriesView = document.getElementById('categoriesView');
+    const itemsView = document.getElementById('itemsView');
+    const itemsList = document.getElementById('itemsList');
+    const activeCatTitle = document.getElementById('activeCatTitle');
+    const backToCats = document.getElementById('backToCats');
+
+    function getCategoryById(id) {
+      return categories.find((c) => c.id === id);
+    }
+
+    function openCategory(cat) {
+      if (!cat) return;
+      activeCatTitle.textContent = cat.title;
+      itemsList.innerHTML = cat.items
+        .map(
+          (item) => `
+          <div class="item-row">
+            <div class="item-info">
+              <div class="item-name-ar">${item.ar}</div>
+              <div class="item-name-en">${item.en}</div>
+              ${item.desc ? `<div class="item-desc">${item.desc}</div>` : ''}
+              ${item.price ? `<div class="item-price">${item.price}</div>` : ''}
+            </div>
+          </div>
+        `
+        )
+        .join('');
+      categoriesView.classList.add('hidden');
+      itemsView.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.getElementById('open-pizza').addEventListener('click', () => openCategory(getCategoryById('pizza')));
+    document.getElementById('open-calzone').addEventListener('click', () => openCategory(getCategoryById('calzone')));
+    document.getElementById('open-manaqish').addEventListener('click', () => openCategory(getCategoryById('manaqish')));
+    document.getElementById('open-pastries').addEventListener('click', () => openCategory(getCategoryById('pastries')));
+    document.getElementById('open-drinks').addEventListener('click', () => openCategory(getCategoryById('drinks')));
+    document.getElementById('open-desserts').addEventListener('click', () => openCategory(getCategoryById('desserts')));
+    document.getElementById('open-offers').addEventListener('click', () => openCategory(getCategoryById('offers')));
+
+    backToCats.addEventListener('click', () => {
+      itemsView.classList.add('hidden');
+      categoriesView.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
